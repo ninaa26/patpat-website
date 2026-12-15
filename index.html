@@ -7,7 +7,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='2' y='3' width='12' height='11' fill='%23fff' stroke='%23000'/%3E%3Crect x='4' y='6' width='3' height='4' rx='1'/%3E%3Crect x='9' y='6' width='3' height='4' rx='1'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&display=swap">
-  <link rel="stylesheet" href="style.css?v=1797306683">
+  <link rel="stylesheet" href="style.css?v=1797306849">
 </head>
 <body>
 <header class="menubar">
@@ -63,7 +63,7 @@
       <div class="try-right">
         <div class="station window" id="station">
       <div class="titlebar"><span class="box close"></span><p class="title">Ground station: Dashboard and Controller</p><span class="box zoom"></span></div>
-      <iframe id="station-frame" src="sim/station.html?v=1797306683" title="Our ground station page, connected to the simulated satellite"></iframe>
+      <iframe id="station-frame" src="sim/station.html?v=1797306849" title="Our ground station page, connected to the simulated satellite"></iframe>
     </div>
       </div>
     </div>
@@ -169,17 +169,14 @@
      ============================================================ -->
 <section id="intro">
   <h2><span class="num">1.</span>Project Introduction</h2>
-
-  <p>While traditional satellites are designed primarily for functionality, ours has a personality. Pat Pat Satellite autonomously orients itself toward a light source, adjusts its solar panels to capture light, and responds to human touch through animated facial expressions and physical gestures.</p>
-
-  <p>Powered by a Raspberry Pi Pico 2 W, the satellite integrates a reaction wheel, light sensors, motorized solar panels, an OLED display, and a capacitive touch sensor. We also developed a wireless ground station that allows users to monitor real-time telemetry, control the satellite, and perform system diagnostics through a web interface.</p>
-
-  <div class="row">
-    <figure>
-      <div class="slot">Final product photograph<br>(images/final_product.jpg)</div>
-      <figcaption>Figure 1. The finished Pat Pat Satellite.</figcaption>
-    </figure>
-  </div>
+  <p class="soundbite-intro"><b>Pat Pat is a desktop satellite that turns to face a flashlight using only a spinning wheel, tilts its solar panels toward the light, and makes a face when you pat it on the head.</b></p>
+  <p>Real satellites have nothing to push against, so many of them point themselves with reaction wheels: spin a heavy wheel one way and the body turns the other way. This is hard to picture from a textbook and impossible to watch on a real spacecraft. We built Pat Pat so that anyone can see it happen on a desk. The body turns freely on a bearing, the reaction wheel sits on top where everyone can see it, and a flashlight stands in for the sun. We also gave it a personality, because a satellite that looks at you, gets sleepy in the dark and gets annoyed when patted too often is much more fun to play with than a box that turns.</p>
+  <p>The satellite is a 120 mm 3D-printed frame styled on a CubeSat (Figure 1). A Raspberry Pi Pico 2 W runs everything. One core drives the N20 wheel motor at 5 kHz and reads two light sensors on the front corners; the other runs a 100 Hz loop that turns the light readings and the gyro into a wheel command, tilts the two servo-driven solar panels to find the brightest angle, animates the face on the OLED and handles the touch sensor. A ground station on a laptop connects over Wi-Fi or Bluetooth and shows live telemetry, lets a user steer the satellite or send it to a heading, runs self-tests and stores the calibration.</p>
+  <p>In testing, the satellite turned to commanded headings within 4.3&deg; using only the wheel, kept a moving flashlight within &plusmn;10&deg; of its front 59% of the time, and delivered 99.6% of its telemetry over Bluetooth. The hardest problem turned out to be friction rather than sensing: the bearings hold the body still until the wheel pushes hard enough, and then it jumps. Much of the control design in this report exists to deal with that.</p>
+<figure class="nina">
+  <a href="images/final_product.jpg"><img src="images/final_product.jpg" alt="Pat Pat Satellite on its purple stand, with orange solar panels on both sides, the reaction wheel on top and two blue eyes on the OLED"></a>
+  <figcaption>Figure 1. The finished Pat Pat Satellite on its stand: the reaction wheel on top, a solar panel on each side, a light sensor on each front corner and the face on the OLED.</figcaption>
+</figure>
 </section>
 
 <!-- ============================================================
@@ -1254,9 +1251,9 @@ float wing_step(wing_t *w, float power_uw, float dt) {
 </main>
 </div>
 
-<script src="sim/twin.js?v=1797306683"></script>
-<script src="site.js?v=1797306683"></script>
+<script src="sim/twin.js?v=1797306849"></script>
+<script src="site.js?v=1797306849"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-<script type="module" src="hero.js?v=1797306683"></script>
+<script type="module" src="hero.js?v=1797306849"></script>
 </body>
 </html>
