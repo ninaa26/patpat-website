@@ -7,7 +7,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='2' y='3' width='12' height='11' fill='%23fff' stroke='%23000'/%3E%3Crect x='4' y='6' width='3' height='4' rx='1'/%3E%3Crect x='9' y='6' width='3' height='4' rx='1'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&display=swap">
-  <link rel="stylesheet" href="style.css?v=1797305084">
+  <link rel="stylesheet" href="style.css?v=1797305214">
 </head>
 <body>
 <header class="menubar">
@@ -63,7 +63,7 @@
       <div class="try-right">
         <div class="station window" id="station">
       <div class="titlebar"><span class="box close"></span><p class="title">Ground station: Dashboard and Controller</p><span class="box zoom"></span></div>
-      <iframe id="station-frame" src="sim/station.html?v=1797305084" title="Our ground station page, connected to the simulated satellite"></iframe>
+      <iframe id="station-frame" src="sim/station.html?v=1797305214" title="Our ground station page, connected to the simulated satellite"></iframe>
     </div>
       </div>
     </div>
@@ -625,7 +625,7 @@
   <a href="images/sw_face_states.svg"><img src="images/sw_face_states.svg" alt="Ambient faces chosen by priority; a pat leads to a 1.4 s reaction, five quick pats lead to 2.2 s annoyed"></a>
   <figcaption>Figure 22. How the face is chosen. Left: the ambient face, from the satellite’s state. Right: the pat reactions, which override it until their timer runs out.</figcaption>
 </figure>
-  <p><b>Getting it onto the screen.</b> The OLED shares I&sup2;C0 with the gyro. A full frame is 1024 bytes, which at 400 kHz takes over 20 ms on the wire and would block the gyro read for two control ticks. Instead, the main loop sends one page per tick: three command bytes to set the page and column, then a data byte and 128 bytes of pixels. Eight ticks send a full frame, so the screen updates every 80 ms (12.5 frames per second) and the bus is free for the gyro between pages. The buffer is copied for sending only at the start of each frame, so the screen never shows half of one face and half of the next. The cut-off writes and the I&sup2;C timeout fix are described in Section 5.6. A second, simpler eye style can be chosen with the <code>face</code> command; it was the first face we wrote and is used for the state previews on the ground station.</p>
+  <p><b>Getting it onto the screen.</b> The OLED shares I&sup2;C0 with the gyro. A full frame is 1024 bytes, which at 400 kHz takes over 20 ms on the wire and would block the gyro read for two control ticks. Instead, the main loop sends one page per tick: three command bytes to set the page and column, then a data byte and 128 bytes of pixels. Eight ticks send a full frame, so the screen updates every 80 ms (12.5 frames per second) and the bus is free for the gyro between pages. The buffer is copied for sending only at the start of each frame, so the screen never shows half of one face and half of the next. The cut-off writes and the I&sup2;C timeout fix are described in Section 5.6. A second eye style can be chosen with the <code>face</code> command.</p>
   <p>For the ground station, the <code>screen on</code> command makes the firmware also send the frame buffer as a base64 line (<code>EYES</code>, 1368 characters) up to 12 times a second, so the Dashboard can draw the exact face the OLED shows.</p>
 
   <h3 id="sw-wireless">4.7 Wireless communication</h3>
@@ -1042,7 +1042,7 @@
   <h3 id="concl-ip">7.5 Intellectual property considerations</h3>
   <ul>
     <li><b>Libraries.</b> The firmware is built on the Raspberry Pi Pico SDK (BSD 3-Clause), which includes the lwIP network stack (BSD) and the BTstack Bluetooth stack, which Raspberry Pi licenses for use on its own boards. The ground station uses Python's standard library, plus the bleak library (MIT) for Bluetooth, and plain HTML and JavaScript. The browser simulator on this site uses three.js (MIT) and Google's Draco decoder (Apache 2.0).</li>
-    <li><b>Borrowed pieces.</b> The Bluetooth configuration file starts from the Pico SDK's own example configuration, trimmed to Bluetooth Low Energy, and the link uses BTstack's Nordic UART service. The physics in our host tests was ported from one of our own earlier simulation projects. The default face's look follows the open-source RoboEyes animated-eyes style; the drawing code is our own.</li>
+    <li><b>Borrowed pieces.</b> The Bluetooth configuration file starts from the Pico SDK's own example configuration, trimmed to Bluetooth Low Energy, and the link uses BTstack's Nordic UART service. The physics in our host tests was ported from one of our own earlier simulation projects. The default face's look and easing follow the style of the open-source RoboEyes animated-eyes library.</li>
     <li><b>Our own code and designs.</b> The pointing, motor, panel, face and ground-station code, the CAD and the schematic are our own. Code written with AI tools is marked in the source and in Appendix B.</li>
     <li><b>Patents and trademarks.</b> Reaction-wheel attitude control and light seeking are long-established ideas, and we did not look for patents to file. We did not reverse-engineer any product or sign any non-disclosure agreements. Raspberry Pi, Pico, Bluetooth and Wi-Fi are trademarks of their owners.</li>
   </ul>
@@ -1351,9 +1351,9 @@ float wing_step(wing_t *w, float power_uw, float dt) {
 </main>
 </div>
 
-<script src="sim/twin.js?v=1797305084"></script>
-<script src="site.js?v=1797305084"></script>
+<script src="sim/twin.js?v=1797305214"></script>
+<script src="site.js?v=1797305214"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-<script type="module" src="hero.js?v=1797305084"></script>
+<script type="module" src="hero.js?v=1797305214"></script>
 </body>
 </html>
